@@ -1,0 +1,39 @@
+class Solution {
+    public String minWindow(String s, String t) {
+        int freq[] = new int[128];
+
+        for(char c : t.toCharArray()){
+            freq[c]++;
+        }
+
+        int count = t.length();
+        int minLen = Integer.MAX_VALUE;
+        int left = 0;
+        int start = 0;
+
+        for(int right = 0; right < s.length(); right++){
+            char c = s.charAt(right);
+            
+            if(freq[c] > 0){
+                count--;
+            }
+            freq[c]--;
+
+            while(count == 0){
+                if(minLen > right - left + 1){
+                    minLen = right - left + 1;
+                    start = left;
+                }
+
+                char leftChar = s.charAt(left);
+                freq[leftChar]++;
+
+                if(freq[leftChar] > 0){
+                    count++;
+                }
+                left++;
+            }
+        }
+        return (minLen == Integer.MAX_VALUE )? "" : s.substring(start, start + minLen);
+    }
+}
